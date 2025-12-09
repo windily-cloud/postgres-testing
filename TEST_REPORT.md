@@ -4,9 +4,7 @@
 
 本报告基于实际测试结果，用 AI 生成，对比了三种ID生成方式（UUID V4、UUID V7、Snowflake）在PostgreSQL数据库中的性能表现。
 
-**测试时间：** 2024年  
-**测试环境：** PostgreSQL数据库  
-**测试工具：** Node.js + TypeScript + Drizzle ORM
+在 2 核 4G 的 ubuntu22.04 云服务器上，使用 docker 容器运行 PostgreSQL 18。通过 node 的 drizzle-orm 进行测试。在同一个数据库中创建三张表，分别使用雪花算法、UUIDv7、UUIDv4 作为主键 ID 进行测试查询，插入，存储性能。测试数据使用 fakerjs 生成 10000 条数据。其后通过直接执行 SQL 语句进行测试，比较性能。
 
 ---
 
